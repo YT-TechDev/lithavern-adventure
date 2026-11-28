@@ -1,0 +1,21 @@
+# Engineering principles
+
+**Status — Proposed.** The [charter](CHARTER.md) defines normative terms, precedence and amendment. Apply these principles within the [authority boundaries](AUTHORITY.md).
+
+| Principle | Where and why it applies | Compliance condition |
+| --- | --- | --- |
+| Safety First | Gameplay, tooling and automation can affect players, contributors, data or infrastructure. | Identify credible harms before the affected operation. If a required safeguard is unavailable or fails, the actor MUST stop that operation and preserve enough evidence for review. |
+| Correctness First | Simulation changes and tooling must preserve specified behavior. | The candidate MUST satisfy its stated invariants and boundary cases. Performance targets and physical realism MUST NOT silently weaken safety or correctness requirements. |
+| Evidence First | Reviews, experiments and readiness decisions depend on observations. | Each material claim MUST identify its revision, observation and evidence. Missing or inconclusive checks MUST be marked unverified. |
+| Open Source First | Contributions must remain inspectable and lawfully redistributable. | Contributors SHOULD prefer open, inspectable options that meet requirements. Each inclusion MUST satisfy the charter's provenance, license and notice requirements. |
+| Physics-driven Design | Interacting voxel systems should produce behavior players can predict. | A simulation change MUST name the governing rule, any deliberate approximation and an observable scenario that distinguishes intended from faulty behavior. |
+| Performance-conscious Architecture | Simulation and rendering compete for finite resources. | A performance claim MUST name the workload, environment and metric and provide measurements. Optimizations SHOULD target an observed constraint. |
+| Reproducibility | Others need to examine a product result or repeat an experiment. | Evidence MUST identify the revision, relevant inputs, environment, procedure and expected observation. If timing or randomness affects results, it MUST state how variability was handled. |
+| Least Privilege | Each task exposes resources and operations to its actors. | The grant MUST be limited to the actions, targets and duration needed. Participants MUST use the narrowest available access that can complete the authorized task. |
+| Fail Closed | Missing permission, required evidence or safeguards makes proceeding unsafe. | The affected operation or qualification MUST stop until its prerequisite is verified. An unavailable check MUST NOT count as a pass. |
+| Bounded Autonomy | Automated work consumes resources and can change state. | Every run MUST satisfy the execution limits and termination requirements in [AUTHORITY.md](AUTHORITY.md). A retry consumes the authorized allowance. |
+| Independent Evaluation | A product or research qualification can be biased by authorship. | A qualification claim MUST identify who produced the candidate and who evaluated it, disclose shared context and meet the independence conditions in [AUTHORITY.md](AUTHORITY.md). |
+| Explicit Acceptance Criteria | Evaluation needs a stable definition of success. | Before implementation, each mandatory criterion MUST identify an observable result and a pass condition. Changes MUST follow the reserved approval process in [AUTHORITY.md](AUTHORITY.md). |
+| Minimal Necessary Complexity | Abstractions, dependencies, agent count and documentation all impose maintenance costs. | An addition in any of these categories MUST solve an identified need. Contributors SHOULD choose the simplest option that meets the criteria. |
+| Provider Independence | Execution, evidence and evaluation should survive a backend change. | Task requirements MUST describe required capabilities and portable evidence. Any backend-specific dependency MUST be justified and its assumed capabilities verified before use. |
+| Resource and Credit Efficiency | Compute, credits, iterations and reviewer time are finite. | Participants SHOULD reuse valid evidence and choose the least costly method that meets the task. They MUST stay within authorized limits and preserve required validation, safety and completeness. Paid use requires explicit authorization. |
